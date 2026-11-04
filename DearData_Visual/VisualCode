@@ -1,0 +1,40 @@
+String[] category = {
+  "Entertainment", "Food and Drink", "Transport", "Shopping"
+};
+ 
+void setup(){
+  size(900,600);
+  background(250,229,204);
+  
+  String category = "Entertainment";
+    
+    if(category.equals("Entertainment")){
+      fill(210,235,245);
+    }
+  else if (category.equals("Food and Drink")){
+    fill(233,216,255);
+  }
+  else if (category.equals ("Transport")){
+    fill(245,183,191);
+  }
+  else if (category.equals("Shopping")){
+    fill(240,87,107);
+  }
+  
+}
+
+void draw(){
+  
+  fill (245,183,191);
+  arc(100,300,100,100,PI/2,PI,PIE);
+  
+  fill(240,87,107);
+  arc(100,300,100,100,0,PI/2,PIE);
+  
+  fill(233,216,255);
+  arc(100,300,100,100,PI,3*PI/2,PIE);
+  
+  fill(210,235,245);
+  arc(100,300,100,100,3*PI/2,TWO_PI,PIE);
+  
+}
