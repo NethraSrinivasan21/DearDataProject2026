@@ -32,7 +32,7 @@ DAY 7:
 Impulsive,Shopping 
 Necessity,Shopping
 SUM=£90
-TotalWeeklySpending=£250)
+TotalWeeklySpending=£300)
 
 WEEK 2(
 DAY 8:
@@ -91,7 +91,7 @@ DAY 21:
 Impulsive,Food and Drink
 Necessity,Food and Drink
 SUM=£45
-TotalWeeklySpending=£170)
+TotalWeeklySpending=£200)
 
 WEEK 4(
 DAY 22:
@@ -118,7 +118,7 @@ SUM=£16
 DAY 28:
 Necessity,Shopping
 SUM:£3
-TotalWeeklySpending=£90)
+TotalWeeklySpending=£100)
 
 WEEK 5(
 DAY 29:
@@ -147,7 +147,7 @@ DAY 35:
 Necessity,Transport
 Necessity,Food and Drink 
 SUM=£18
-TotalWeeklySpending=£190)
+TotalWeeklySpending=£200)
 
 WEEK 6(
 DAY 36:
@@ -178,7 +178,7 @@ DAY 42:
 Necessity,Transport 
 Necessity,Shopping 
 SUM=£34
-TotalWeeklySpending=£180)
+TotalWeeklySpending=£200)
 
 WEEK 7(
 DAY 43:
@@ -207,7 +207,7 @@ SUM=£51
 DAY 49:
 Necessity,Entertainment 
 SUM=£7
-TotalWeeklySpending=220)
+TotalWeeklySpending=200)
 
 WEEK 8(
 DAY 50:
@@ -237,5 +237,6 @@ SUM=£91
 Day 56:
 Necessity,Transport 
 Impulsive,Entertainment
-SUM=£37
-TotalWeeklySpending=£230)
+Necessity,Food and Drink 
+SUM=£57
+TotalWeeklySpending=£200)
