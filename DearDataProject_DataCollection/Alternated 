@@ -1,0 +1,241 @@
+Alternated Data Collection for the sketch.
+WEEK NO.(
+DAY:
+TYPE,CATEGORY,SUM OF MONEY SPENT PER DAY
+TOTAL SPENT THAT WEEK (ROUNDED TO NEAREST 100))
+
+WEEK 1(
+DAY 1:
+Necessity,Transport
+Impulsive,Food and Drink 
+Impulsive,Entertainment 
+SUM=£31
+DAY 2:
+Necessity,Transport
+Necessity,Food and Drink
+SUM=£18
+DAY 3:
+Necessity,Transport
+Impulsive,Shopping
+Impulsive,Food and Drink 
+SUM=£33
+DAY 4:
+Necessity,Transport
+SUM=£16
+DAY 5:
+Necessity,Transport 
+SUM=£16
+DAY 6:
+Impulsive,Food and Drink 
+Sum=£50
+DAY 7:
+Impulsive,Shopping 
+Necessity,Shopping
+SUM=£90
+TotalWeeklySpending=£250)
+
+WEEK 2(
+DAY 8:
+Necessity,Transport
+Necessity,Food and Drink 
+Impulsive,Food and Drink 
+SUM=£24
+DAY 9:
+Necessity,Transport
+Necessity,Entertainment
+SUM=£26
+DAY 10:
+Necessity,Transport
+Impulsive,Entertainment 
+SUM=£29
+DAY 11:
+Necessity,Transport
+Impulsive,Shopping 
+SUM=£36
+DAY 12:
+Necessity,Transport 
+Necessity,Food and Drink
+SUM=£21
+DAY 13:
+Impulsive,Food and Drink 
+Necessity,Transport
+Impulsive,Entertainment
+SUM=£44
+DAY 14:
+Necessity,Transport 
+Impulsive,Entertainment
+SUM=£22
+TotalWeeklySpending=£200)
+
+WEEK 3(
+DAY 15:
+Necessity,Transport 
+Necessity,Food and Drink
+SUM=£46
+DAY 16:
+Impulsive,Food and Drink 
+SUM=£5
+DAY 17:
+Impulsive,Food and Drink
+SUM=£5
+DAY 18:
+Necessity,Transport 
+SUM=£54
+DAY 19:
+Impulsive,Food and Drink 
+SUM=£5
+DAY 20:
+Impulsive, Food and Drink 
+SUM=£5
+DAY 21:
+Impulsive,Food and Drink
+Necessity,Food and Drink
+SUM=£45
+TotalWeeklySpending=£170)
+
+WEEK 4(
+DAY 22:
+Impulsive,Food and Drink 
+SUM=£3
+DAY 23:
+Impulsive,Food and Drink 
+SUM=£2
+DAY 24:
+Impulsive,Food and Drink 
+SUM=£0
+DAY 25:
+Necessity,Transport
+Necessity,Food and Drink 
+SUM=£22
+DAY 26:
+Necessity,Transport
+Impulsive,Shopping
+Impulsive,Shopping 
+SUM=£43
+DAY 27:
+Necessity,Transport 
+SUM=£16
+DAY 28:
+Necessity,Shopping
+SUM:£3
+TotalWeeklySpending=£90)
+
+WEEK 5(
+DAY 29:
+Implusive,Entertainment 
+Impulsive,Food and Drink 
+Sum=£48
+DAY 30:
+Necessity,Food and Drink 
+SUM=£2
+DAY 31:
+Necessity,Transport 
+Necessity,Shopping
+Impulsive,Entertainment 
+SUM=£26
+DAY 32:
+Necessity,Transport 
+Necessity,Food and Drink 
+SUM=£19
+DAY 33:
+Necessity,Food and Drink 
+SUM=£55
+DAY 34:
+Impulsive,Entertainment
+SUM=£18
+DAY 35:
+Necessity,Transport
+Necessity,Food and Drink 
+SUM=£18
+TotalWeeklySpending=£190)
+
+WEEK 6(
+DAY 36:
+Necessity,Transport 
+Impulsive,Shopping 
+Impulsive,Shopping
+SUM=£46
+DAY 37:
+Necessity,Transport 
+SUM=£16
+DAY 38:
+Necessity,Transport 
+Impulsive,Entertainment 
+Impulsive,Food and Drink 
+SUM=£35
+DAY 39:
+Impulsive,Entertainment
+SUM=£11
+DAY 40:
+Necessity,Transport
+Necessity,Food and Drink 
+SUM=£18
+DAY 41:
+Necessity,Transport
+Impulsive,Food and Drink 
+SUM=£21
+DAY 42:
+Necessity,Transport 
+Necessity,Shopping 
+SUM=£34
+TotalWeeklySpending=£180)
+
+WEEK 7(
+DAY 43:
+Necessity,Transport 
+SUM=£16
+DAY 44:
+Impulsive,Food and Drink 
+SUM=£30
+DAY 45:
+Necessity,Transport 
+Impulsive,Food and Drink 
+Necessity,Shopping 
+SUM=£92
+DAY 46:
+Necessity,Shopping 
+SUM=£7
+DAY 47:
+Necessity,Transport 
+Necessity,Food and Drink 
+SUM=£18
+DAY 48:
+Necessity,Transport
+Impulsive,Entertainment
+Impulsive,Food and Drink 
+SUM=£51
+DAY 49:
+Necessity,Entertainment 
+SUM=£7
+TotalWeeklySpending=220)
+
+WEEK 8(
+DAY 50:
+Necessity,Transport 
+SUM=£16
+DAY 51:
+Necessity,Transport 
+Impulsive,Food and Drink 
+Impulsive,Food and Drink 
+SUM=£39
+DAY 52:
+Impulsive,Entertainment 
+SUM=£7 
+DAY 53:
+Necessity,Transport 
+Impulsive,Food and Drink 
+SUM=£21
+DAY 54:
+Necessity,Transport 
+Necessity,Food and Drink 
+SUM=£18
+DAY 55:
+Necessity,Transport 
+Impulsive,Entertainment 
+Impulsive,Food and Drink 
+SUM=£91
+Day 56:
+Necessity,Transport 
+Impulsive,Entertainment
+SUM=£37
+TotalWeeklySpending=£230)
