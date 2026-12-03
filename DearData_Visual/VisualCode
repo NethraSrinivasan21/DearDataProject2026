@@ -1,40 +1,124 @@
-String[] category = {
-  "Entertainment", "Food and Drink", "Transport", "Shopping"
-};
- 
-void setup(){
-  size(900,600);
-  background(250,229,204);
+Table purchases;
+Table dailyTotals;
+Table weeklyTotals;
+
+int screen = 0;
+int selectedWeek = 0;
+
+
+void setup() {
+  size(700,500);
   
-  String category = "Entertainment";
+  purchases = loadTable("purchases.csv", "header");
+  dailyTotals = loadTable("dailyTotals.csv","header");
+  weeklyTotals = loadTable("weeklyTotals.csv","header");
+  
+  if (purchases != null &&
+  dailyTotals != null &&
+  weeklyTotals != null) {
+  
+  
+    println("All files loaded successfully");
     
-    if(category.equals("Entertainment")){
-      fill(210,235,245);
-    }
-  else if (category.equals("Food and Drink")){
-    fill(233,216,255);
+    println("Purchases: " + purchases.getRowCount());
+    println("Daily Totals: " + dailyTotals.getRowCount());
+    println("Weekly Totals: " + weeklyTotals.getRowCount());
+  } else {
+    println("Error: One or more CSV files could not load.");
   }
-  else if (category.equals ("Transport")){
-    fill(245,183,191);
-  }
-  else if (category.equals("Shopping")){
-    fill(240,87,107);
-  }
+}
   
+
+void draw() {
+  background(242,239,229);
+  
+  if (screen == 0){
+    drawMainMenu();
+   
+  }
+
+ else if (screen==1){
+    drawWeekScreen();
+}
 }
 
-void draw(){
+void drawMainMenu() {
+  background(242,239,229);
   
-  fill (245,183,191);
-  arc(100,300,100,100,PI/2,PI,PIE);
+  fill(65,83,66);
+  textAlign(CENTER);
+  textSize(28);
+  text("My Purchases", width/2, 55);
   
-  fill(240,87,107);
-  arc(100,300,100,100,0,PI/2,PIE);
+  textSize(14);
+  text("Select the week to explore your purchases", width/2, 85);
   
-  fill(233,216,255);
-  arc(100,300,100,100,PI,3*PI/2,PIE);
-  
-  fill(210,235,245);
-  arc(100,300,100,100,3*PI/2,TWO_PI,PIE);
-  
+  for (int i = 0; i < 8; i++) {
+    float x = 45 + (i % 4) * 160;
+    float y = 120 + (i / 4) * 175;
+    
+    drawReceiptCard(x, y, i + 1);
+  }
 }
+void drawReceiptCard(float x, float y, int weekNumber) {
+  stroke(155,173,145);
+  strokeWeight(2);
+  
+  fill(255, 253, 247);
+  rect(x, y, 125, 140, 8);
+  
+  fill(65,83,66);
+  textAlign(CENTER); 
+  textSize(17);
+  text("WEEK" + weekNumber , x + 62.5, y + 30);
+  
+  stroke(205, 205, 190);
+  line(x + 15, y + 45, x + 110, y + 45); 
+  line(x + 15, y + 65, x + 110, y + 65);
+  line(x + 15, y + 85, x + 110, y + 85);
+  
+  noStroke();
+  fill(180, 125, 135);
+  textSize(11);
+  text("VIEW MY RECIEPTS", x + 62.5, y +120);
+}
+  
+ void mousePressed() {
+   if (screen ==0){
+      for(int i=0; i<8;i++){
+        float x= 45+(i%4) * 160;
+        float y= 120+(i/4) * 175;
+        
+       if(mouseX > x && mouseX < x + 125 && mouseY > y && mouseY < y + 140){
+         selectedWeek = i + 1;
+         screen = 1;
+     
+
+     }
+   }
+ }
+ 
+ else if(screen == 1){
+   if(mouseX > 20 && mouseX < 110 && mouseY > 20 && mouseY < 55){
+   screen = 0;
+ }
+ }
+ }
+ 
+ void drawWeekScreen(){
+   background(242,239,229);
+   
+   fill(155,173,145);
+   noStroke();
+   rect(20,20,90,35,8);
+   
+   fill(255);
+   textAlign(CENTER);
+   textSize(14); 
+   text("Back to Menu", 65,45);
+   fill(65,83,66);
+   textSize(25);
+   text("WEEK" + selectedWeek + "Purchases", width/2, 100);
+   textSize(15);
+   text("Purchases will appear here", width/2, 230);
+ }
