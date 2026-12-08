@@ -5,9 +5,20 @@ Table weeklyTotals;
 int screen = 0;
 int selectedWeek = 0;
 
+Lollipop monday;
+Lollipop tuesday;
+Lollipop wednesday;
+Lollipop thursday;
+Lollipop friday;
+Lollipop saturday;
+Lollipop sunday;
+
+WeeklyScreen weeklyScreen;
+
 
 void setup() {
   size(700,500);
+  
   
   purchases = loadTable("purchases.csv", "header");
   dailyTotals = loadTable("dailyTotals.csv","header");
@@ -18,79 +29,151 @@ void setup() {
   weeklyTotals != null) {
   
   
-    println("All files loaded successfully");
+    println("Successful");
     
     println("Purchases: " + purchases.getRowCount());
     println("Daily Totals: " + dailyTotals.getRowCount());
     println("Weekly Totals: " + weeklyTotals.getRowCount());
-  } else {
-    println("Error: One or more CSV files could not load.");
   }
-}
   
+  else{
+    println("Error files missing");
+  }
+  
+  }
+  
+void createLollipops(){
+  int firstDay = (selectedWeek - 1) * 7 + 1;
+  
+  for(TableRow row: dailyTotals.rows()){
+    
+    if(row.getInt("Week") == selectedWeek && row.getInt("Day") == firstDay) {
+      float spending = row.getFloat(2);
+      int numberOfPurchases = countPurchases(firstDay);
+      monday = new Lollipop(50,180,spending,numberOfPurchases);
+      addDailyPurchases(monday , firstDay);
+    }
+    
+    if(row.getInt("Week") == selectedWeek && row.getInt("Day") == firstDay + 1) { 
+      float spending = row.getFloat(2);
+      int numberOfPurchases = countPurchases(firstDay + 1);
+      tuesday = new Lollipop (150,180,spending,numberOfPurchases);
+      addDailyPurchases(tuesday, firstDay + 1);
+    }
+    
+    if(row.getInt("Week") == selectedWeek && row.getInt("Day") == firstDay + 2) {
+      float spending = row.getFloat(2); 
+      int numberOfPurchases = countPurchases(firstDay + 2);
+      wednesday = new Lollipop(250,180,spending,numberOfPurchases);
+      addDailyPurchases( wednesday, firstDay + 2);
+    }
+   if(row.getInt("Week") == selectedWeek && row.getInt("Day") == firstDay + 3) {
+     float spending = row.getFloat(2);
+     int numberOfPurchases = countPurchases(firstDay + 3);
+     thursday = new Lollipop(350,180,spending,numberOfPurchases);
+     addDailyPurchases(thursday, firstDay + 3);
+   }
+   if (row.getInt("Week") == selectedWeek && row.getInt("Day") == firstDay + 4) {
+     float spending = row.getFloat(2);
+     int numberOfPurchases = countPurchases(firstDay +4);
+     friday = new Lollipop(450,180,spending,numberOfPurchases);
+     addDailyPurchases(friday, firstDay + 4);
+   }
+   if (row.getInt("Week") == selectedWeek && row.getInt("Day") == firstDay + 5) {
+     float spending = row.getFloat(2);
+     int numberOfPurchases = countPurchases(firstDay +5);
+     saturday = new Lollipop(550,180,spending,numberOfPurchases);
+     addDailyPurchases( saturday, firstDay + 5);
+   }
+   if (row.getInt("Week") == selectedWeek && row.getInt("Day") == firstDay + 6) {
+     float spending = row.getFloat(2);
+     int numberOfPurchases = countPurchases(firstDay+6);
+     sunday = new Lollipop(650,180,spending,numberOfPurchases);
+     addDailyPurchases( sunday, firstDay + 6);
+   }
+  }
+    
+  }
+  
+  int countPurchases(int day){
+    int count = 0;
+    for(TableRow row: purchases.rows()){
+      if(row.getInt("Week") == selectedWeek && row.getInt("Day") == day) {
+        count = count + 1;
+      }
+    }
+    return count;
+  }
+  
+  void addDailyPurchases(Lollipop lollipop, int day){
+    for (TableRow row: purchases.rows()){
+      if(row.getInt("Week") == selectedWeek && row.getInt("Day") == day){
+        String category = row.getString("Category").trim();
+        String type= row.getString("Type").trim();
+        
+        lollipop.addPurchase(category, type);
+      }
+    }
+  }
 
 void draw() {
-  background(242,239,229);
+  background(252,228,236);
   
   if (screen == 0){
     drawMainMenu();
-   
   }
 
  else if (screen==1){
-    drawWeekScreen();
+    weeklyScreen.draw();
 }
 }
 
+
 void drawMainMenu() {
-  background(242,239,229);
+  background(252,228,236);
   
-  fill(65,83,66);
+  fill(139,36,31);
   textAlign(CENTER);
   textSize(28);
-  text("My Purchases", width/2, 55);
+  text("Purchases Lollipops", width/2, 55);
   
   textSize(14);
-  text("Select the week to explore your purchases", width/2, 85);
+  text("Select the week", width/2, 85);
   
   for (int i = 0; i < 8; i++) {
-    float x = 45 + (i % 4) * 160;
-    float y = 120 + (i / 4) * 175;
+    float x = 107 + (i % 4) *160;
+    float y = 180 + (i / 4) * 175;
     
     drawReceiptCard(x, y, i + 1);
   }
 }
 void drawReceiptCard(float x, float y, int weekNumber) {
-  stroke(155,173,145);
+  stroke(194,24,91);
   strokeWeight(2);
   
-  fill(255, 253, 247);
-  rect(x, y, 125, 140, 8);
+  fill(244,166,193);
+  ellipse(x, y, 125, 125);
   
-  fill(65,83,66);
+  fill(194,24,91);
   textAlign(CENTER); 
-  textSize(17);
-  text("WEEK" + weekNumber , x + 62.5, y + 30);
+  textSize(20);
+  text(" Week  " + weekNumber, x , y - 5);
   
-  stroke(205, 205, 190);
-  line(x + 15, y + 45, x + 110, y + 45); 
-  line(x + 15, y + 65, x + 110, y + 65);
-  line(x + 15, y + 85, x + 110, y + 85);
-  
-  noStroke();
-  fill(180, 125, 135);
+
   textSize(11);
-  text("VIEW MY RECIEPTS", x + 62.5, y +120);
+  text("View", x, y + 20);
 }
   
  void mousePressed() {
    if (screen ==0){
       for(int i=0; i<8;i++){
-        float x= 45+(i%4) * 160;
-        float y= 120+(i/4) * 175;
+        float x= 107+(i%4) * 160;
+        float y= 180+(i/4) * 175;
         
-       if(mouseX > x && mouseX < x + 125 && mouseY > y && mouseY < y + 140){
+  if(mouseX > x - 62.5 && mouseX < x + 62.5 && mouseY > y - 62.5 && mouseY <y + 62.5){
          selectedWeek = i + 1;
+         createLollipops();
+         weeklyScreen = new WeeklyScreen(selectedWeek);
          screen = 1;
      
 
@@ -105,20 +188,4 @@ void drawReceiptCard(float x, float y, int weekNumber) {
  }
  }
  
- void drawWeekScreen(){
-   background(242,239,229);
-   
-   fill(155,173,145);
-   noStroke();
-   rect(20,20,90,35,8);
-   
-   fill(255);
-   textAlign(CENTER);
-   textSize(14); 
-   text("Back to Menu", 65,45);
-   fill(65,83,66);
-   textSize(25);
-   text("WEEK" + selectedWeek + "Purchases", width/2, 100);
-   textSize(15);
-   text("Purchases will appear here", width/2, 230);
- }
+ 
