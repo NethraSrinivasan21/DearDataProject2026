@@ -1,0 +1,75 @@
+class Lollipop {
+  PVector position;
+  float lollipopSize;
+  float totalSpent; 
+  
+  String[] categories;
+  String[] types;
+  int next;
+  
+   Lollipop(float x, float y, float spending, int numberOfPurchases){
+    position = new PVector(x,y);
+    totalSpent = spending;
+    lollipopSize = map(totalSpent,0,100,20,60);
+    
+    
+    categories = new String[numberOfPurchases];
+    types = new String[numberOfPurchases];
+    next = 0;
+  }
+  
+  void addPurchase(String category, String type) {
+    if (next < categories.length) {
+      categories[next] = category;
+      types[next] = type;
+      next = next + 1;
+    }
+  }
+  
+  void draw() {
+    
+    fill(60,80,45);
+    textAlign(CENTER);
+    textSize(14);
+    text("£ " + totalSpent, position.x, position.y - 35);
+    
+    
+    for (int i=0; i < next; i++){
+      float lollipopX = position.x;
+      float lollipopY = position.y + (i * 80);
+      
+      stroke(150,110,80);
+      strokeWeight(4);
+      line(lollipopX, lollipopY + 15, lollipopX, lollipopY + 45);
+      
+      if(categories[i].equals("Food and Drink")){
+        fill(118,80,143);
+      }
+      else if(categories[i].equals("Transport")){
+        fill(244,143,177);
+      }
+      else if(categories[i].equals("Entertainment")){
+        fill(181,138,207);
+      }
+      else if(categories[i].equals("Shopping")){
+        fill(125,41,72);
+      }
+      else{
+        fill(245,160,180);
+      }
+      if(types[i].equals("Impulsive")){
+        stroke(248,187,208);
+      }
+      else if(types[i].equals("Necessity")){
+        stroke(140,82,111);
+      }
+       strokeWeight(5);
+       ellipse(lollipopX, lollipopY,lollipopSize,lollipopSize);
+    }
+    
+  }
+}
+
+  
+    
+   
