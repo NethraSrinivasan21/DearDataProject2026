@@ -1,0 +1,32 @@
+class WeeklyScreen{
+  int weekNumber;
+   WeeklyScreen(int week){
+     weekNumber = week;
+   }
+
+void draw(){
+  background(252,228,236);
+  
+  fill(245,237,235);
+  stroke(139,36,31);
+  strokeWeight(2);
+  rect(20,20,90,35);
+  
+  fill(139,36,31);
+  textAlign(CENTER);
+  textSize(14);
+  text("Back to Weeks", 65,45);
+  
+  fill(139,36,31);
+  textSize(35);
+  text("WEEK " + weekNumber + " PURCHASES", width/2, 100);
+  
+  monday.draw();
+  tuesday.draw();
+  wednesday.draw();
+  thursday.draw();
+  friday.draw();
+  saturday.draw();
+  sunday.draw();
+}
+}
